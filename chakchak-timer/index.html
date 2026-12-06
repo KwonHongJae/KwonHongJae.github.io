@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>착착 타이머 지원</title>
+  <meta name="description" content="착착 타이머(Chakchak Timer) 지원" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef6f4" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
+  <!--
+    착착 타이머 개인정보처리방침 (한국어 / English)
+      브라우저 언어가 한국어면 한국어, 그 밖에는 영어. ?lang=ko · ?lang=en 으로 고를 수 있음
+      Google Play·App Store 등록정보에 이 주소를 씀. 앱이 처리하는 정보가 바뀌면 이 페이지와 시행일을 함께 고친다.
+      원본 앱 저장소: chakchak-timer (web/src, native/)
+  -->
+  <style>
+    :root { --bg: #eef6f4; --card: #fff; --text: #1c1f24; --sub: #6b7280; --line: #dfe8e5; --accent: #0b7d66; --border: #dfe8e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14161a; --card: #1d2026; --text: #eceef2; --sub: #9aa1ad; --line: #2c3038; --accent: #1ddbb1; --border: #565d6a; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .page { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: grid; grid-template-columns: 1fr minmax(0, max-content) 1fr; align-items: center; gap: 8px;
+      margin: 0 -16px 16px; padding: 0 16px; height: 54px; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { grid-column: 2; font-size: 20px; line-height: 1.5; margin: 0; text-align: center; white-space: nowrap; }
+    .topbar .side-r { grid-column: 3; display: flex; justify-content: flex-end; }
+    .lang-btn {
+      padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+      color: var(--text); font-size: 13px; line-height: 1.5; text-decoration: none; white-space: nowrap;
+    }
+    main { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    .meta { color: var(--sub); font-size: 13px; margin: 0 0 16px; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: var(--bg); }
+    [lang="en"][hidden], [lang="ko"][hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="page">
+  <nav class="topbar">
+    <h1 id="bar-title">착착 타이머 지원</h1>
+    <div class="side-r"><a class="lang-btn" id="lang-btn" href="?lang=en" lang="en">English</a></div>
+  </nav>
+  <main>
+    <section lang="ko">
+      <p>착착 타이머는 우리 아이 사진으로 꾸미는, 남은 시간이 눈에 보이는 타이머예요. 궁금한 점이나 고쳤으면 하는 점은 아래 이메일로 보내 주세요.</p>
+      <h2>문의</h2>
+      <p>이메일: <a href="mailto:kwonhjae@gmail.com">kwonhjae@gmail.com</a></p>
+      <h2>자주 묻는 질문</h2>
+      <ul>
+        <li><b>화면이 꺼져 있을 때 알림이 안 울려요.</b> 휴대폰 설정에서 착착 타이머의 알림을 허용해 주세요. Android 는 '알람 및 리마인더'와 '전체 화면 알림'도, iPhone(iOS 26 이상)은 '알람 및 타이머'도 허용하면 잠금 화면에서도 끌 때까지 울려요.</li>
+        <li><b>소리 크기를 바꾸고 싶어요.</b> 휴대폰 볼륨 버튼이나 설정 → 알림 효과 → 소리에서 바꿀 수 있어요.</li>
+        <li><b>넣은 사진은 어디에 저장되나요?</b> 기기 안에만 저장되고 어디에도 보내지 않아요. 설정 → 사진에서 바꾸거나 지울 수 있어요.</li>
+      </ul>
+      <h2>개인정보처리방침</h2>
+      <p><a href="privacy/">개인정보처리방침 보기</a></p>
+    </section>
+    <section lang="en" hidden>
+      <p>Chakchak Timer is a visual timer you can personalize with your kid's photo. Send questions or suggestions to the email below.</p>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:kwonhjae@gmail.com">kwonhjae@gmail.com</a></p>
+      <h2>FAQ</h2>
+      <ul>
+        <li><b>No alert when the screen is off.</b> Allow notifications for Chakchak Timer in your phone settings. On Android also allow Alarms &amp; reminders and full-screen notifications; on iPhone (iOS 26 or later) allow Alarms &amp; Timers to keep it ringing on the lock screen until you stop it.</li>
+        <li><b>How do I change the volume?</b> Use your phone's volume buttons or Settings → Alerts → Sound.</li>
+        <li><b>Where is my photo stored?</b> Only on your device. It is never sent anywhere. Change or remove it in Settings → Photo.</li>
+      </ul>
+      <h2>Privacy Policy</h2>
+      <p><a href="privacy/?lang=en">Read the privacy policy</a></p>
+    </section>
+  </main>
+  </div>
+  <script>
+    document.getElementById('lang-btn').addEventListener('click', function (e) { e.preventDefault(); location.replace(this.href); });
+    (function () {
+      var param = new URLSearchParams(location.search).get('lang');
+      var en = param ? param === 'en' : !/^ko\b/i.test(navigator.language || '');
+      if (!en) return;
+      document.documentElement.lang = 'en';
+      document.title = 'Chakchak Timer Support';
+      var lang = document.getElementById('lang-btn');
+      lang.textContent = '한국어'; lang.href = '?lang=ko'; lang.lang = 'ko';
+      document.getElementById('bar-title').textContent = 'Chakchak Timer Support';
+      document.querySelector('section[lang="ko"]').hidden = true;
+      document.querySelector('section[lang="en"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>

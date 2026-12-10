@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sweat Timer 지원</title>
+  <meta name="description" content="Sweat Timer 지원" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef6f4" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
+  <!--
+    Sweat Timer 지원 페이지 (한국어 / English)
+      브라우저 언어가 한국어면 한국어, 그 밖에는 영어. ?lang=ko · ?lang=en 으로 고를 수 있음
+      Google Play·App Store 등록정보에 이 주소를 씀. 앱이 처리하는 정보가 바뀌면 이 페이지와 시행일을 함께 고친다.
+      원본 앱 저장소: sweat-timer (web/src, native/)
+  -->
+  <style>
+    :root { --bg: #eef6f4; --card: #fff; --text: #1c1f24; --sub: #6b7280; --line: #dfe8e5; --accent: #0b7d66; --border: #dfe8e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14161a; --card: #1d2026; --text: #eceef2; --sub: #9aa1ad; --line: #2c3038; --accent: #1ddbb1; --border: #565d6a; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .page { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: grid; grid-template-columns: 1fr minmax(0, max-content) 1fr; align-items: center; gap: 8px;
+      margin: 0 -16px 16px; padding: 0 16px; height: 54px; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { grid-column: 2; font-size: 20px; line-height: 1.5; margin: 0; text-align: center; white-space: nowrap; }
+    .topbar .side-r { grid-column: 3; display: flex; justify-content: flex-end; }
+    .lang-btn {
+      padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+      color: var(--text); font-size: 13px; line-height: 1.5; text-decoration: none; white-space: nowrap;
+    }
+    main { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    .meta { color: var(--sub); font-size: 13px; margin: 0 0 16px; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: var(--bg); }
+    [lang="en"][hidden], [lang="ko"][hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="page">
+  <nav class="topbar">
+    <h1 id="bar-title">Sweat Timer 지원</h1>
+    <div class="side-r"><a class="lang-btn" id="lang-btn" href="?lang=en" lang="en">English</a></div>
+  </nav>
+  <main>
+    <section lang="ko">
+      <p>Sweat Timer는 타바타·HIIT·EMOM·서킷 운동을 위한 인터벌 타이머예요. 궁금한 점이나 고쳤으면 하는 점은 아래 이메일로 보내 주세요.</p>
+      <h2>문의</h2>
+      <p>이메일: <a href="mailto:kwonhjae@gmail.com">kwonhjae@gmail.com</a></p>
+      <h2>자주 묻는 질문</h2>
+      <ul>
+        <li><b>음성 안내가 들리지 않아요.</b> 휴대폰의 미디어 볼륨을 올려 주세요. 앱의 소리 안내에서 '음성 안내'가 켜져 있는지도 확인해 주세요. 음성은 기기의 음성 합성(TTS) 기능을 써요.</li>
+        <li><b>앱을 뒤로 보내면 소리가 안 나요.</b> 소리 안내는 앱이 화면에 켜져 있을 때 울려요. 운동하는 동안에는 화면이 꺼지지 않도록 해 두었어요. 앱으로 돌아오면 밀린 시간을 따라잡아요.</li>
+        <li><b>운동 중에 설정을 바꾸고 싶어요.</b> 운동 중에는 설정이 잠겨요. '처음으로'를 누르면 다시 바꿀 수 있어요.</li>
+      </ul>
+      <h2>개인정보처리방침</h2>
+      <p><a href="privacy/">개인정보처리방침 보기</a></p>
+    </section>
+    <section lang="en" hidden>
+      <p>Sweat Timer is an interval timer for Tabata, HIIT, EMOM and circuit workouts. Send questions or suggestions to the email below.</p>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:kwonhjae@gmail.com">kwonhjae@gmail.com</a></p>
+      <h2>FAQ</h2>
+      <ul>
+        <li><b>I can't hear voice cues.</b> Turn up your phone's media volume and make sure Voice is on under Sound cues. Voice cues use your device's text-to-speech.</li>
+        <li><b>No sound when the app is in the background.</b> Sound cues play while the app is on screen. The screen stays on during a workout, and the timer catches up when you come back.</li>
+        <li><b>How do I change settings during a workout?</b> Settings are locked during a workout. Tap Reset to change them.</li>
+      </ul>
+      <h2>Privacy Policy</h2>
+      <p><a href="privacy/?lang=en">Read the privacy policy</a></p>
+    </section>
+  </main>
+  </div>
+  <script>
+    document.getElementById('lang-btn').addEventListener('click', function (e) { e.preventDefault(); location.replace(this.href); });
+    (function () {
+      var param = new URLSearchParams(location.search).get('lang');
+      var en = param ? param === 'en' : !/^ko\b/i.test(navigator.language || '');
+      if (!en) return;
+      document.documentElement.lang = 'en';
+      document.title = 'Sweat Timer Support';
+      var lang = document.getElementById('lang-btn');
+      lang.textContent = '한국어'; lang.href = '?lang=ko'; lang.lang = 'ko';
+      document.getElementById('bar-title').textContent = 'Sweat Timer Support';
+      document.querySelector('section[lang="ko"]').hidden = true;
+      document.querySelector('section[lang="en"]').hidden = false;
+    })();
+  </script>
+</body>
+</html>
